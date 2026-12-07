@@ -8,6 +8,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "~/components/ui/navigation-menu";
 
 // - navigation
@@ -29,21 +30,21 @@ import {
 
 export default function Navigation() {
   return (
-    <nav className="fixed top-0 right-0 left-0 z-10 bg-background">
-        <div className="flex w-screen items-center justify-between py-5 px-5">
-            <Link to = "/" className="text-lg font-bold">DESTAT</Link>
-            <NavigationMenu>
-            <NavigationMenuList>
+    <nav className="pointer-events-none fixed inset-x-0 top-0 z-10">
+        <div className="grid grid-cols-[auto_1fr] items-center gap-y-2 px-2 py-3 sm:px-5 md:grid-cols-[1fr_auto_1fr] md:py-5">
+            <Link to="/" className="pointer-events-auto justify-self-start rounded-lg bg-background px-2 py-1 text-lg font-bold shadow-sm">DESTAT</Link>
+            <NavigationMenu aria-label="Main navigation" className="pointer-events-auto col-span-2 row-start-2 justify-self-center md:col-span-1 md:col-start-2 md:row-start-1">
+            <NavigationMenuList className="flex-wrap gap-1">
                 <NavigationMenuItem>
-                <NavigationMenuLink render={<Link to="/" />}>
-                    Dashboard
+                <NavigationMenuLink asChild>
+                    <Link to="/" className={navigationMenuTriggerStyle()}>Dashboard</Link>
                 </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                 <NavigationMenuTrigger>Survey</NavigationMenuTrigger>
                 <NavigationMenuContent>
                     <ul className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                    <li className="row-span-2">
+                    <li className="row-span-2 h-[150px]">
                         <NavigationMenuLink
                         render={<Link to="/survey/all" />}
                         closeOnClick
@@ -113,7 +114,9 @@ export default function Navigation() {
                 </NavigationMenuItem>
             </NavigationMenuList>
             </NavigationMenu>
-            <WalletButton />
+            <div className="pointer-events-auto col-start-2 row-start-1 justify-self-end md:col-start-3">
+                <WalletButton />
+            </div>
         </div>
     </nav>
   );

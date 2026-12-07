@@ -9,20 +9,15 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import Navigation from "./components/ui/navigation";
+import Navigation from "./components/navigation";
 
-export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
-];
+import { config } from "~/lib/chain";
+import { useState } from "react";
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { WagmiProvider } from "wagmi";
+
+export const meta = () => [{ title: "DESTAT | Blockchain Surveys" }];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -43,10 +38,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const [queryClient] = useState(() => new QueryClient());
   return (
-    <div className="py-20 px-5">
-      <Navigation />
-      <Outlet />
+    <div className="mx-auto min-h-screen max-w-screen-2xl px-4 pt-28 pb-12 md:px-12 md:pt-24">
+      <WagmiProvider config={config}>
+        <QueryClientProvider client={queryClient}>
+          <Navigation/>
+          <Outlet/>
+        </QueryClientProvider>
+      </WagmiProvider>
     </div>
   );
 }
