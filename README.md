@@ -2,6 +2,14 @@
 
 지갑으로 설문을 만들고 응답자에게 테스트 KAIA를 지급하는 수업 프로젝트입니다. 이 브랜치의 루트에는 React Router UI가 있고, `contract/`에는 Solidity 컨트랙트와 Hardhat 배포 모듈이 있습니다.
 
+## 배포 정보
+
+| 항목 | 주소 |
+| --- | --- |
+| GitHub 소스코드 | [OH1o1o/destat-lecture · final-project](https://github.com/OH1o1o/destat-lecture/tree/final-project) |
+| Vercel UI | [project-bz4rd.vercel.app](https://project-bz4rd.vercel.app) |
+| SurveyFactory · Kaia Kairos (체인 ID 1001) | `0xd511FDcAAACA8Ce3573A57a188b79Fc5D690a521` · [배포 거래](https://kairos.kaiascan.io/tx/0x2ac1071429d63dd5c12721b7b11db57ead73bdc31fd4fec8d4a164a9bda84efe) |
+
 ## 설문 사용
 
 1. **Survey → Create survey**에서 질문, 선택지, 목표 응답 수를 입력합니다. 지갑에서 보상 풀을 포함한 생성 거래를 승인합니다. 최소 보상은 배포된 팩토리에서 읽습니다.
