@@ -11,6 +11,8 @@ export default defineConfig({
       production: {
         version: "0.8.34",
         settings: {
+          evmVersion: "london",
+          viaIR: true,
           optimizer: {
             enabled: true,
             runs: 200,
@@ -27,6 +29,13 @@ export default defineConfig({
     hardhatOp: {
       type: "edr-simulated",
       chainType: "op",
+    },
+    kairos: {
+      type: "http",
+      chainType: "l1",
+      chainId: 1001,
+      url: "https://public-en-kairos.node.kaia.io",
+      accounts: [configVariable("KAIROS_PRIVATE_KEY")],
     },
     sepolia: {
       type: "http",

@@ -35,3 +35,8 @@
 # Local node deployment state and logs
 /ignition/deployments/chain-31337/
 *.log
+
+# Local signing keys and exported wallet keystores
+*.key
+*.pem
+UTC--*
