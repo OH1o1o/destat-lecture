@@ -26,6 +26,10 @@ npm run build
 
 1. Supabase 프로젝트에 `DATABASE_URL`을 설정한 터미널에서 `npm run db:migrate`를 한 번 실행합니다. 또는 Supabase SQL Editor에서 [초기 스키마](drizzle/0000_create_survey.sql)를 실행합니다. 이 마이그레이션은 설문 테이블, 표지 버킷, 방문 집계 함수와 접근 정책을 생성합니다.
 2. Vercel에서 이 브랜치의 루트를 가져옵니다. 빌드 시점에 `VITE_CHAIN_ID`, `VITE_SURVEY_FACTORY_ADDRESS`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`를 설정합니다. `VITE_RPC_URL`을 생략하면 해당 네트워크의 기본 RPC를 사용합니다.
-3. Vercel 서버 환경에 `SUPABASE_SERVICE_ROLE_KEY`를 추가한 뒤 배포합니다. 이 키는 서버가 생성 영수증을 검증한 뒤 설문과 표지를 저장하는 데 사용합니다. 브라우저에 배포되는 `VITE_` 변수에는 공개 설정만 넣습니다.
+3. Supabase Edge Function 설정에 `SURVEY_FACTORY_ADDRESS`를 같은 팩토리 주소로 설정합니다. 저장 함수는 거래 영수증과 첨부 파일의 서명을 검증하며, 데이터 쓰기 권한은 Supabase 안에서만 사용합니다. 아래 명령으로 함수를 배포한 뒤 Vercel의 Production 브랜치를 `final-project`로 지정해 UI를 배포합니다.
+
+```sh
+npx supabase functions deploy save-survey-metadata --project-ref <본인-프로젝트-ID> --no-verify-jwt
+```
 
 로컬 웹 앱은 `npm run dev`로 실행합니다. 사용자가 지갑 서명을 취소하거나 메타데이터 저장이 실패하면 화면에 현재 상태와 재시도 방법이 표시됩니다.

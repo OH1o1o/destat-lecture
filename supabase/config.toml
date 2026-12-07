@@ -1,0 +1,5 @@
+project_id = "destat"
+
+# Wallet signatures authorize cover uploads. The function accepts the project's public API key.
+[functions.save-survey-metadata]
+verify_jwt = false
