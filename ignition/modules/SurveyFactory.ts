@@ -1,10 +1,10 @@
 import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
-import { parseEther } from "ethers";
+import { minPoolAmount, minRewardAmount } from "../survey-settings.js";
 
 export default buildModule("SurveyFactoryModule", (m) => {
-  const minPoolAmount = m.getParameter("minPoolAmount", parseEther("0.01"));
-  const minRewardAmount = m.getParameter("minRewardAmount", parseEther("0.001"));
-  const factory = m.contract("SurveyFactory", [minPoolAmount, minRewardAmount]);
+  const pool = m.getParameter("minPoolAmount", minPoolAmount);
+  const reward = m.getParameter("minRewardAmount", minRewardAmount);
+  const factory = m.contract("SurveyFactory", [pool, reward]);
 
   return { factory };
 });

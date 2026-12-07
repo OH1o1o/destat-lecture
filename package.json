@@ -6,7 +6,8 @@
     "test": "hardhat test",
     "test:survey": "hardhat test mocha test/Survey.ts",
     "typecheck": "hardhat compile && tsc --noEmit",
-    "node": "hardhat node"
+    "node": "hardhat node",
+    "deploy:kairos:wallet": "hardhat compile --build-profile production && node scripts/wallet-deploy/server.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "^4.0.15",

@@ -1,5 +1,6 @@
 import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
 import { configVariable, defineConfig } from "hardhat/config";
+import { kairosChainId, kairosRpc } from "./ignition/survey-settings.js";
 
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthersPlugin],
@@ -33,8 +34,8 @@ export default defineConfig({
     kairos: {
       type: "http",
       chainType: "l1",
-      chainId: 1001,
-      url: "https://public-en-kairos.node.kaia.io",
+      chainId: kairosChainId,
+      url: kairosRpc,
       accounts: [configVariable("KAIROS_PRIVATE_KEY")],
     },
     sepolia: {

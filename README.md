@@ -30,6 +30,20 @@ npx hardhat ignition deploy ignition/modules/SurveyFactory.ts --network localhos
 
 ## Kairos 테스트넷 배포
 
+### MetaMask로 배포
+
+MetaMask에 테스트 KAIA가 있는 계정을 준비한 뒤 저장소에서 실행합니다.
+
+```powershell
+npm run deploy:kairos:wallet
+```
+
+터미널에 나온 로컬 주소를 MetaMask가 설치된 브라우저에서 엽니다. **지갑 연결 및 가스비 확인**을 누르면 배포 계정과 예상 가스비가 표시됩니다. **MetaMask에서 배포 승인**을 눌러 거래를 확인합니다. 컨트랙트에 보내는 금액은 0 KAIA이며 계정에서 테스트넷 가스비가 나갑니다.
+
+배포가 끝나면 로컬 도구가 공식 Kairos RPC에서 거래, 런타임 코드, 최소 보상 값을 대조합니다. 웹 앱에는 브라우저와 터미널에 나온 `SurveyFactory` 주소를 입력합니다. 검증 중 페이지를 새로 고치면 기존 거래를 다시 확인합니다. 터미널은 확인 후 `Ctrl+C`로 종료합니다.
+
+### Hardhat Ignition으로 배포
+
 가스비를 낼 테스트 KAIA가 있는 배포용 지갑을 준비합니다. 다음 명령을 실행하고 Hardhat의 입력 프롬프트에 지갑의 개인 키를 입력합니다.
 
 ```powershell

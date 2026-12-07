@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DESTAT 설문 팩토리 배포</title>
+    <style>
+      body {
+        max-width: 38rem;
+        margin: 10vh auto;
+        padding: 0 1.25rem;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+        color: #162235;
+      }
+      h1 {
+        line-height: 1.2;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.4rem 1.5rem;
+        padding: 1rem;
+        background: #f1f5f9;
+        border-radius: 0.5rem;
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      button {
+        padding: 0.6rem 1rem;
+        font: inherit;
+        border: 0;
+        border-radius: 0.35rem;
+        color: white;
+        background: #204c82;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      p {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>DESTAT 설문 팩토리 배포</h1>
+      <dl>
+        <dt>네트워크</dt>
+        <dd>Kairos 테스트넷 · 1001</dd>
+        <dt>최소 보상 풀</dt>
+        <dd id="pool">…</dd>
+        <dt>1인 최소 보상</dt>
+        <dd id="reward">…</dd>
+        <dt>전송액</dt>
+        <dd>0 KAIA</dd>
+        <dt>배포 계정</dt>
+        <dd id="account">연결 전</dd>
+        <dt>예상 가스비</dt>
+        <dd id="fee">연결 후 계산</dd>
+      </dl>
+      <button id="action" type="button" disabled>
+        지갑 연결 및 가스비 확인
+      </button>
+      <p id="status" role="status"></p>
+      <p>
+        <a id="tx" hidden target="_blank" rel="noreferrer"
+          >KairosScan에서 거래 보기</a
+        >
+      </p>
+      <p id="result" hidden>
+        <strong>검증된 SurveyFactory 주소</strong><br /><code
+          id="address"
+        ></code>
+      </p>
+    </main>
+    <script src="/wallet.js" type="module"></script>
+  </body>
+</html>
